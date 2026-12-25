@@ -33,6 +33,24 @@ try {
   const click = (name) =>
     p.getByRole("button", { name, exact: true }).first().click();
   for (const theme of ["dark", "light"]) {
+    const install = p.locator("#install");
+    const platform = install.getByRole("combobox");
+    await platform.focus();
+    assert.equal(await platform.inputValue(), "Windows");
+    await p.keyboard.press("Tab");
+    const copy = install.getByRole("button");
+    if (await copy.isEnabled()) {
+      assert.ok(await copy.evaluate(el => el === document.activeElement));
+      await p.keyboard.press("Tab");
+    } else {
+      assert.equal(await install.locator("a").count(), 1);
+    }
+    assert.equal(await p.evaluate(() => document.activeElement.pathname), "/install.ps1");
+    const guide = install.locator("summary");
+    await guide.press("Enter");
+    assert.ok(await install.locator("details").evaluate(el => el.open));
+    await guide.press("Space");
+    await p.evaluate(() => window.scrollTo(0, 0));
     for (const width of [1536, 1440, 1024, 768, 390, 360]) {
       await p.setViewportSize({ width, height: width === 1536 ? 735 : 1000 });
       const gaps = await p.evaluate(() => [
@@ -73,7 +91,7 @@ try {
   await p.getByText(/Enter a port/).waitFor();
   await click("Menu");
   await p.locator("nav a").first().click();
-  await p.locator("summary").first().click();
+  await p.locator("#faq summary").first().click();
 } finally {
   await browser.close();
 }

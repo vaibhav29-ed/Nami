@@ -1,3 +1,4 @@
+import Installation from "./installation";
 import { GitHubStars, GitHubUpdates } from "./github";
 import Navbar from "./nav";
 import ApplicationWindow from "./demo";
@@ -9,7 +10,6 @@ import {
   Search,
   Cpu,
   CircleCheck,
-  Clock3,
 } from "lucide-react";
 const faq = [
   [
@@ -245,15 +245,7 @@ export default function Home() {
             on sample data.
           </p>
         </section>
-        <section id="install">
-          <SectionDivider />
-          <h2>Ready when you are.</h2>
-          <p>Nami for Windows is in development.</p>
-          <span className="btn">
-            <Clock3 />
-            Coming soon
-          </span>
-        </section>
+        <Installation />
         <Accordion />
         <GitHubUpdates />
       </main>
