@@ -20,7 +20,11 @@ export function Logo() {
 }
 export function DownloadButton({ compact = false }) {
   return (
-    <a href="#install" className="btn primary">
+    <a
+      href="#install"
+      aria-label={compact ? "Download" : undefined}
+      className="btn primary"
+    >
       {compact ? (
         <Download />
       ) : (
@@ -54,4 +58,8 @@ export function Links() {
       {l}
     </a>
   ));
+}
+
+export function SectionDivider() {
+  return <span aria-hidden="true" className="section-divider" />;
 }

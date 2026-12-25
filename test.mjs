@@ -22,6 +22,14 @@ try {
   await p.goto(process.env.TEST_URL || "http://localhost:3210", {
     waitUntil: "networkidle",
   });
+  assert.equal(
+    await p.locator(".github-stars").getAttribute("href"),
+    "https://github.com/vaibhav29-ed/Nami",
+  );
+  assert.equal(
+    await p.locator(".updates a").getAttribute("href"),
+    "https://github.com/vaibhav29-ed/Nami/releases",
+  );
   const click = (name) =>
     p.getByRole("button", { name, exact: true }).first().click();
   for (const theme of ["dark", "light"]) {

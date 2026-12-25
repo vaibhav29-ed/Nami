@@ -1,7 +1,9 @@
-﻿import Navbar from "./nav";
+import { GitHubStars, GitHubUpdates } from "./github";
+import Navbar from "./nav";
 import ApplicationWindow from "./demo";
-import { Logo, DownloadButton, Keycap, Links } from "./ui";
+import { Logo, SectionDivider, DownloadButton, Keycap, Links } from "./ui";
 import {
+  ArrowUp,
   CirclePlay,
   Plus,
   Search,
@@ -50,6 +52,7 @@ const faq = [
 function Accordion() {
   return (
     <section id="faq" className="reading">
+      <SectionDivider />
       <h2>Frequently asked questions</h2>
       {faq.map(([q, a]) => (
         <details key={q}>
@@ -66,39 +69,102 @@ function Accordion() {
 function Footer() {
   return (
     <footer>
+      <SectionDivider />
       <div className="wrap">
-        <div className="line">
-          <Logo />
-          <Links />
+        <div className="footer-grid">
+          <div className="signature">
+            <a href="#" aria-label="Nami home">
+              <Logo />
+            </a>
+            <p>Keep your development flowing.</p>
+          </div>
+          <div className="footer-links">
+            <strong>Product</strong>
+            <Links />
+          </div>
+          <div className="footer-links">
+            <strong>Connect</strong>
+            <a href="https://github.com/vaibhav29-ed">GitHub</a>
+            <a href="https://www.linkedin.com/in/vaibhav-singh-680910217/">
+              LinkedIn
+            </a>
+            <a href="https://x.com/devxninja">X</a>
+            <a href="mailto:vaibhavsingh.work.29@gmail.com">Email</a>
+          </div>
+        </div>
+        <div className="credit">
+          <span>Built by Vaibhav Singh</span>
           <a href="#privacy">Privacy</a>
-        </div>
-        <p>Find ports. Stop processes. Get back to building.</p>
-        <div className="line">
-          Built by Vaibhav Singh
-          <a href="https://github.com/vaibhav29-ed">GitHub</a>
-          <a href="https://www.linkedin.com/in/vaibhav-singh-680910217/">
-            LinkedIn
+          <a href="#">
+            Back to top <ArrowUp />
           </a>
-          <a href="https://x.com/devxninja">X</a>
-          <a href="mailto:vaibhavsingh.work.29@gmail.com">Email</a>
         </div>
+      </div>
+      <div className="tide" aria-hidden="true">
+        <svg width="100%" height="86" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern
+              id="ripples"
+              width="88"
+              height="44"
+              patternUnits="userSpaceOnUse"
+            >
+              {[
+                [0, 0],
+                [88, 0],
+                [44, 22],
+                [0, 44],
+                [88, 44],
+              ].map(([x, y]) => (
+                <g
+                  key={x + "-" + y}
+                  transform={"translate(" + x + " " + y + ")"}
+                >
+                  {[44, 37, 30, 23, 16, 9].map((r) => (
+                    <circle
+                      key={r}
+                      r={r}
+                      stroke="currentColor"
+                      strokeWidth="1"
+                      fill="var(--footer)"
+                    />
+                  ))}
+                </g>
+              ))}
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#ripples)" />
+        </svg>
       </div>
     </footer>
   );
 }
+export const revalidate = 3600;
 export default function Home() {
   return (
-    <>
-      <Navbar />
+    <div className="website-shell">
+      <Navbar>
+        <GitHubStars />
+      </Navbar>
       <main className="wrap">
         <div className="hero">
-          <div className="eyebrow">A little utility for developers</div>
+          <div className="intro">
+            <span lang="ja" aria-label="Nami">
+              波
+            </span>
+            A little utility for a smoother development workflow.
+          </div>
           <h1>
             Your localhost, under control<span>.</span>
           </h1>
           <p>
-            Find what is running, free occupied ports and get back to building.
-            <br />A Windows utility that works on your machine.
+            <span className="description">
+              Find what is running, free occupied ports and get back to
+              building.
+            </span>
+            <span className="support">
+              A Windows utility that works on your machine.
+            </span>
           </p>
           <div className="actions">
             <DownloadButton />
@@ -110,6 +176,7 @@ export default function Home() {
         </div>
         <ApplicationWindow />
         <section id="how-it-works">
+          <SectionDivider />
           <h2>How it works</h2>
           <div className="steps">
             {[
@@ -144,6 +211,7 @@ export default function Home() {
           </div>
         </section>
         <section className="reading">
+          <SectionDivider />
           <h2>Keyboard shortcuts</h2>
           <p>
             Proposed desktop shortcuts. Try them with focus inside the demo
@@ -168,6 +236,7 @@ export default function Home() {
           ))}
         </section>
         <section id="privacy" className="reading">
+          <SectionDivider />
           <h2>Small utility. Big difference.</h2>
           <p>
             We’re designing Nami to work offline through native Windows
@@ -177,6 +246,7 @@ export default function Home() {
           </p>
         </section>
         <section id="install">
+          <SectionDivider />
           <h2>Ready when you are.</h2>
           <p>Nami for Windows is in development.</p>
           <span className="btn">
@@ -185,8 +255,9 @@ export default function Home() {
           </span>
         </section>
         <Accordion />
+        <GitHubUpdates />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

@@ -19,4 +19,5 @@ pnpm start
 
 The Playwright check uses installed Microsoft Edge and intercepts requests to load the production files offline. Set TEST_URL to exercise a running server instead.
 
-No installer or project repository URL was supplied. Download controls lead to the release status. See DESIGN.md for artwork and theme details.
+GitHub stars are fetched server-side with hourly revalidation and a GitHub link fallback. No installer was supplied. Download controls lead to the release status. See DESIGN.md for artwork and theme details.
+

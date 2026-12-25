@@ -11,3 +11,7 @@ app/ui.tsx contains shared controls. app/demo.tsx owns fixture state and compose
 ## Artwork
 
 public/sea.webp is an original AI-generated ukiyo-e-inspired seascape created for this project with OpenAI ImageGen. public/social.png is a rendered crop of the site with that artwork. Neither file is a museum reproduction or claimed as a public-domain scan. No third-party artwork license is attached. The original generation is retained outside the project in the local generated images library.
+ 
+## Motion
+
+The header mark draws once. The demo's six running indicators pulse 44ms apart, finishing in 450ms on refresh. Keep rows and controls fixed. Bookmark, copy and disclosure feedback lasts 160–180ms. Reduced motion keeps state colors, button labels and refresh timestamps while skipping spatial effects. No repeating timers or motion library are required.

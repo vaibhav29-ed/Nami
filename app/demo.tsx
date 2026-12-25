@@ -18,7 +18,7 @@ import {
   Check,
   Monitor,
 } from "lucide-react";
-import { Button, IconButton, Logo, Keycap } from "./ui";
+import { SectionDivider, Button, IconButton, Logo, Keycap } from "./ui";
 const data = (
   [
     [3000, "Next.js", 14280, 2.4, 124, "node", "2h 14m"],
@@ -96,7 +96,7 @@ function CopyButton({ value }: { value: string }) {
         setTimeout(() => set(""), 2200);
       }}
     >
-      {state === "Copied" ? <Check /> : <Copy />}
+      {state === "Copied" ? <Check className="copied" /> : <Copy />}
       {state || "Copy"}
     </Button>
   );
@@ -373,11 +373,13 @@ function FeatureSection({
         <small>Simulated demo</small>
         {children}
       </div>
+      <SectionDivider />
     </article>
   );
 }
 export default function ApplicationWindow() {
   const [rows, update] = useState(data),
+    [scan, rescan] = useState(0),
     [saved, mark] = useState<number[]>([]),
     [tab, setTab] = useState(1),
     [query, search] = useState(""),
@@ -452,6 +454,7 @@ export default function ApplicationWindow() {
     requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
   };
   const refresh = () => {
+    rescan((n) => n + 1);
     tell("Refreshed at " + new Date().toLocaleTimeString());
     message("Refreshed · " + rows.length + " active ports");
   };
@@ -486,8 +489,10 @@ export default function ApplicationWindow() {
   return (
     <>
       <div id="demo" className="art">
+        <SectionDivider />
         <div
           className="window"
+          data-scan={scan === 0 ? "initial" : scan % 2 ? "odd" : "even"}
           aria-label="Simulated port manager"
           role="region"
           tabIndex={0}
@@ -534,7 +539,10 @@ export default function ApplicationWindow() {
                 <strong>{tabs[tab]}</strong>
                 {count}
                 <IconButton label="Refresh ports" onClick={refresh}>
-                  <RefreshCw />
+                  <RefreshCw
+                    key={scan}
+                    className={scan ? "scanning" : undefined}
+                  />
                 </IconButton>
               </div>
               {tab === 1 || tab === 3 ? (
