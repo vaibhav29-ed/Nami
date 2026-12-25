@@ -10,7 +10,7 @@ export function Logo() {
           stroke="currentColor"
         >
           <path d="M3 9Q10 2 19 6 M25 8Q31 10 37 4" />
-          <path stroke="#F58245" d="M3 18C16 6 23 25 37 13" />
+          <path stroke="var(--accent)" d="M3 18C16 6 23 25 37 13" />
           <path d="M3 27Q9 21 15 23 M21 25Q30 29 37 22" />
         </g>
       </svg>

@@ -606,7 +606,11 @@ export default function ApplicationWindow() {
       <div className="chips">
         Try searching
         {["3000", "5173", "node", "python", "redis"].map((c) => (
-          <button key={c} onClick={() => focus(c)}>
+          <button
+            key={c}
+            aria-pressed={tab === 1 && query.toLowerCase() === c}
+            onClick={() => focus(c)}
+          >
             {c}
           </button>
         ))}

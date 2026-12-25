@@ -25,8 +25,8 @@ try {
   const click = (name) =>
     p.getByRole("button", { name, exact: true }).first().click();
   for (const theme of ["dark", "light"]) {
-    for (const width of [1440, 1024, 768, 390, 360]) {
-      await p.setViewportSize({ width, height: 1000 });
+    for (const width of [1536, 1440, 1024, 768, 390, 360]) {
+      await p.setViewportSize({ width, height: width === 1536 ? 735 : 1000 });
       const gaps = await p.evaluate(() => [
         document.body.scrollWidth - innerWidth,
         ...[".window", ".content"].map((s) => {
@@ -35,7 +35,7 @@ try {
         }),
       ]);
       console.log(theme, width, gaps);
-      if ([1440, 360].includes(width))
+      if ([1536, 1440, 360].includes(width))
         await p.screenshot({ path: "node_modules/" + theme + width + ".png" });
       assert.ok(gaps.every((x) => x <= 1));
     }
